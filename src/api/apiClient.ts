@@ -3,6 +3,7 @@ import axios, { AxiosInstance, AxiosRequestConfig, AxiosError } from 'axios';
 declare global {
     interface ImportMetaEnv {
         VITE_API_BASE_URL?: string;
+        DEV?: boolean;
     }
     interface ImportMeta {
         env: ImportMetaEnv;
@@ -15,9 +16,11 @@ declare global {
  */
 export function createApiClient(): AxiosInstance {
     return axios.create({
-        baseURL: import.meta.env.VITE_API_BASE_URL || 'https://ahmedweb.runasp.net',
+        baseURL:
+            import.meta.env.VITE_API_BASE_URL ||
+            (import.meta.env.DEV ? "" : "https://ahmedweb.runasp.net"),
         headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
         },
         withCredentials: true,
         timeout: 30000,

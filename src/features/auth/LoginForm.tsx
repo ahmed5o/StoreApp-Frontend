@@ -34,9 +34,15 @@ export function LoginForm({ isLoading = false, onSuccess }: LoginFormProps) {
     setErrors([]);
     setSubmitting(true);
 
+    const parsed = LoginSchema.safeParse(formData);
+    if (!parsed.success) {
+      setErrors(parsed.error.issues.map((issue) => issue.message));
+      setSubmitting(false);
+      return;
+    }
+
     try {
-      const validated = LoginSchema.parse(formData);
-      const auth = await performLogin(validated);
+      const auth = await performLogin(parsed.data);
 
       // Check if onSuccess was passed (parent may handle routing)
       if (onSuccess) {
@@ -49,8 +55,12 @@ export function LoginForm({ isLoading = false, onSuccess }: LoginFormProps) {
           navigate("/");
         }
       }
-    } catch (error: any) {
-      setErrors(error.message || "Login failed. Please check your credentials.");
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Login failed. Please check your credentials.";
+      setErrors([message]);
     } finally {
       setSubmitting(false);
     }

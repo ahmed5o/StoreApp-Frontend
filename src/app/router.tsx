@@ -3,7 +3,7 @@ import { PublicRoute, AdminOnlyRoute } from '@/shared/ui/ProtectedRoute';
 import { Layout } from '@/app/provider';
 import { LoginForm } from '@/features/auth/LoginForm';
 import { RegisterForm } from '@/features/auth/RegisterForm';
-import HomePage from '@/features/products/pages/HomePage';
+import HomePage from '@/pages/HomePage';
 import { ProductsPage } from '@/features/products/pages/ProductsPage';
 import { ProductDetailPage } from '@/features/products/pages/ProductDetailPage';
 import { CartPage } from '@/features/cart/CartPage';
