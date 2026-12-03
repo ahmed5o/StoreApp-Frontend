@@ -1,6 +1,3 @@
-/**
- * Product types
- */
 export interface ProductImageDto {
     imageUrl: string;
     altText?: string;
