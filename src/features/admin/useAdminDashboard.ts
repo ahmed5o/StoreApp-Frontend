@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/features/auth/useAuth";
-import { getProducts } from "@/features/products/productService";
+import { getProducts } from "@/features/products/services/productService";
 import { getCategories } from "@/features/categories/categoryService";
 import { getAllUsers } from "@/features/users/userService";
 import { getAllOrders } from "@/features/orders/ordersService";

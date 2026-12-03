@@ -1,6 +1,6 @@
 import { useAuth } from "@/features/auth/useAuth";
 import { useEffect, useState } from "react";
-import { getProducts } from "@/features/products/productService";
+import { getProducts } from "@/features/products/services/productService";
 import { Card, Button } from "@/shared/components/ui";
 import { ProductResponseDto } from "@/features/products/types/product.types";
 
