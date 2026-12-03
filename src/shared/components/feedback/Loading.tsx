@@ -16,7 +16,7 @@ const sizeClasses: Record<SpinnerSize, string> = {
  * Indeterminate loading indicator. Wrap it in a centering container when a
  * full-width loading state is needed.
  */
-export function Spinner({ size = "md", label, className = "" }: SpinnerProps) {
+export function Loading({ size = "md", label, className = "" }: SpinnerProps) {
   return (
     <div
       className={`flex items-center justify-center ${className}`}
@@ -31,3 +31,5 @@ export function Spinner({ size = "md", label, className = "" }: SpinnerProps) {
     </div>
   );
 }
+/** @deprecated use Loading instead. */
+export const Spinner = Loading;

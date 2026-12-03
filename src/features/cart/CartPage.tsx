@@ -8,8 +8,7 @@ import {
 } from "@/features/cart/cartService";
 import { CartResponseDto, CartItemResponseDto } from "@/features/cart/types/cart.types";
 import { Link } from "react-router-dom";
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
+import { Card, Button } from "@/shared/components/ui";
 
 export function CartPage() {
   const { isAuthenticated, token } = useAuth();

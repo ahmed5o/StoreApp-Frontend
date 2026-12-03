@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAdminDashboard } from '@/features/admin/useAdminDashboard';
-import { Card } from '@/shared/components/Card';
-import { Button } from '@/shared/components/Button';
+import { Card, Button } from '@/shared/components/ui';
 
 interface StatCardProps {
     title: string;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useUsers } from "@/features/users/useUser";
 import { UserProfileResponseDto } from "@/features/users/types/user.types";
-import { Button } from "@/shared/components/Button";
+import { Button } from "@/shared/components/ui";
 
 const availableRoles = ["Admin", "Super_viser", "Customer"];
 

@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/features/auth/useAuth";
 import { useUserProfile } from "@/features/users/useUser";
 import { UpdateProfileRequestDto } from "@/features/users/types/user.types";
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
+import { Card, Button } from "@/shared/components/ui";
 
 export function ProfilePage() {
   const { user, isAuthenticated } = useAuth();

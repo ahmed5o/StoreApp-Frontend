@@ -5,8 +5,7 @@ import { getCart } from "@/features/cart/cartService";
 import { createOrder } from "@/features/orders/ordersService";
 import { CartResponseDto } from "@/features/cart/types/cart.types";
 import { OrderResponseDto } from "@/features/orders/types/order.types";
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
+import { Card, Button } from "@/shared/components/ui";
 
 /**
  * These two values mirror the constants the backend applies when it creates

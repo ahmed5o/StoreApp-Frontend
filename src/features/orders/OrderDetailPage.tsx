@@ -3,8 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useAuth } from "@/features/auth/useAuth";
 import { cancelOrder, getOrderById } from "@/features/orders/ordersService";
 import { OrderResponseDto } from "@/features/orders/types/order.types";
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
+import { Card, Button } from "@/shared/components/ui";
 
 const statusColors: Record<string, string> = {
   Pending: "bg-secondary-container text-on-secondary-container",

@@ -6,8 +6,7 @@ import {
   getAuditLogsByEntity,
 } from "@/features/audit/auditService";
 import { AuditLogResponseDto } from "@/features/audit/types/audit.types";
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
+import { Card, Button } from "@/shared/components/ui";
 
 export function AdminAuditPage() {
   const { token } = useAuth();

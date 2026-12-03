@@ -256,6 +256,18 @@ export default {
         "4xl": "64px",
         "5xl": "80px",
       },
+      boxShadow: {
+        soft: "0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06)",
+        card: "0 2px 8px rgba(0, 0, 0, 0.06)",
+        elevated: "0 8px 24px rgba(0, 0, 0, 0.10)",
+      },
+      screens: {
+        sm: "640px",
+        md: "768px",
+        lg: "1024px",
+        xl: "1280px",
+        "2xl": "1536px",
+      },
     },
   },
   plugins: [require("@tailwindcss/typography")],

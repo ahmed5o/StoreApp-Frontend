@@ -1,8 +1,7 @@
 import { useAuth } from "@/features/auth/useAuth";
 import { useOrders } from "@/features/orders/useOrders";
 import { OrderResponseDto } from "@/features/orders/types/order.types";
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
+import { Card, Button } from "@/shared/components/ui";
 import { Link } from "react-router-dom";
 
 const statusColors: Record<string, string> = {

@@ -10,8 +10,7 @@ import {
   DeliveryResponseDto,
   DeliveryFilterRequestDto,
 } from "@/features/deliveries/types/delivery.types";
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
+import { Card, Button } from "@/shared/components/ui";
 
 export function AdminDeliveriesPage() {
   const { token } = useAuth();

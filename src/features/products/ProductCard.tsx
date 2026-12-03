@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import { ProductResponseDto } from "@/features/products/types/product.types";
 import { useAuth } from "@/features/auth/useAuth";
 import { addToCart } from "@/features/cart/cartService";
-import { Card } from "@/shared/components/Card";
-import { Button } from "@/shared/components/Button";
+import { Card, Button } from "@/shared/components/ui";
 
 interface ProductCardProps {
   product: ProductResponseDto;
