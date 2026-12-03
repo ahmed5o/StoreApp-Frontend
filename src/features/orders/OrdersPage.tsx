@@ -1,6 +1,6 @@
 import { useAuth } from "@/features/auth/useAuth";
 import { useOrders } from "@/features/orders/useOrders";
-import { OrderResponseDto } from "@/shared/types/api";
+import { OrderResponseDto } from "@/features/orders/types/order.types";
 import { Card } from "@/shared/components/Card";
 import { Button } from "@/shared/components/Button";
 import { Link } from "react-router-dom";

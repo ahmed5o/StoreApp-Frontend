@@ -4,8 +4,7 @@ import {
   OrderResponseDto,
   CreateOrderRequestDto,
   UpdateOrderStatusRequestDto,
-  PagedResultDto,
-} from "@/shared/types/api";
+} from "@/features/orders/types/order.types";
 
 const client = createApiClient();
 

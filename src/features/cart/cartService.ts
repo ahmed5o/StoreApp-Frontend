@@ -1,6 +1,6 @@
 import { createApiClient, apiFetch } from "@/api/apiClient";
 import { API_ENDPOINTS } from "@/api/api-endpoints";
-import { CartResponseDto, AddToCartRequestDto, UpdateCartItemRequestDto } from "@/shared/types/api";
+import { CartResponseDto, AddToCartRequestDto, UpdateCartItemRequestDto } from "@/features/cart/types/cart.types";
 
 const client = createApiClient();
 

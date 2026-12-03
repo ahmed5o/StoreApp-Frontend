@@ -6,13 +6,13 @@ import {
   removeCartItem,
   clearCart,
 } from "@/features/cart/cartService";
-import { CartResponseDto, CartItemResponseDto } from "@/shared/types/api";
+import { CartResponseDto, CartItemResponseDto } from "@/features/cart/types/cart.types";
 import { Link } from "react-router-dom";
 import { Card } from "@/shared/components/Card";
 import { Button } from "@/shared/components/Button";
 
 export function CartPage() {
-  const { user, isAuthenticated, token } = useAuth();
+  const { isAuthenticated, token } = useAuth();
   const [cart, setCart] = useState<CartResponseDto | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

@@ -9,7 +9,7 @@ import {
 import {
   DeliveryResponseDto,
   DeliveryFilterRequestDto,
-} from "@/shared/types/api";
+} from "@/features/deliveries/types/delivery.types";
 import { Card } from "@/shared/components/Card";
 import { Button } from "@/shared/components/Button";
 

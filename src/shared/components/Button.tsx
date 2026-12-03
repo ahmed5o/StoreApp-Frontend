@@ -1,56 +1,92 @@
-import type { ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant =
+type CanonicalVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "danger"
+  | "elevated";
+
+type CanonicalSize = "sm" | "md" | "lg";
+
+/** Canonical variants plus legacy aliases kept for backward compatibility. */
+export type ButtonVariant =
+  | CanonicalVariant
   | "filled"
   | "filled-tonal"
   | "outlined"
-  | "text"
-  | "elevated";
+  | "text";
 
-type ButtonSize = "small" | "medium" | "large";
+export type ButtonSize = CanonicalSize | "small" | "medium" | "large";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  children: ReactNode;
-  disabled?: boolean;
   loading?: boolean;
+  fullWidth?: boolean;
+  children: ReactNode;
 }
 
+const variantAlias: Partial<Record<ButtonVariant, CanonicalVariant>> = {
+  filled: "primary",
+  "filled-tonal": "secondary",
+  outlined: "outline",
+  text: "ghost",
+};
+
+const sizeAlias: Partial<Record<ButtonSize, CanonicalSize>> = {
+  small: "sm",
+  medium: "md",
+  large: "lg",
+};
+
+const variantClasses: Record<CanonicalVariant, string> = {
+  primary:
+    "bg-primary-600 text-on-primary-50 shadow-sm hover:bg-primary-700 hover:shadow-md",
+  secondary:
+    "bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80",
+  outline:
+    "border border-outline-variant bg-transparent text-on-surface hover:bg-surface-container-high",
+  ghost:
+    "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface",
+  danger:
+    "bg-error-600 text-white shadow-sm hover:bg-error-700 hover:shadow-md",
+  elevated: "bg-surface text-on-surface shadow-sm hover:shadow-md",
+};
+
+const sizeClasses: Record<CanonicalSize, string> = {
+  sm: "px-3 py-1.5 text-label-medium rounded-md",
+  md: "px-4 py-2 text-label-medium rounded-lg",
+  lg: "px-6 py-3 text-body-large rounded-lg",
+};
+
+const base =
+  "inline-flex items-center justify-center font-medium transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97]";
+
 export function Button({
-  variant = "filled",
-  size = "medium",
+  variant = "primary",
+  size = "md",
+  loading = false,
+  fullWidth = false,
   children,
   disabled,
-  loading,
   className = "",
+  type = "button",
   ...props
 }: ButtonProps) {
-  const base =
-    "inline-flex items-center justify-center font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
-
-  const variants: Record<ButtonVariant, string> = {
-    filled:
-      "bg-primary-600 text-on-primary-50 hover:bg-primary-700 disabled:bg-outline",
-    "filled-tonal":
-      "bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80 disabled:bg-outline",
-    outlined:
-      "border border-outline text-on-surface outline-transparent hover:bg-surface-container-high disabled:border-outline",
-    text: "hover:bg-surface-container-high disabled:bg-transparent",
-    elevated:
-      "bg-surface shadow-sm text-on-surface hover:shadow-md disabled:shadow-none disabled:bg-transparent",
-  };
-
-  const sizes: Record<ButtonSize, string> = {
-    small: "px-3 py-1.5 text-label-medium rounded-md",
-    medium: "px-4 py-2 text-label-medium rounded-lg",
-    large: "px-6 py-3 text-body-large rounded-lg",
-  };
+  const resolvedVariant = variantAlias[variant] ?? (variant as CanonicalVariant);
+  const resolvedSize = sizeAlias[size] ?? (size as CanonicalSize);
 
   return (
     <button
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
+      type={type}
+      className={`${base} ${variantClasses[resolvedVariant]} ${sizeClasses[resolvedSize]} ${
+        fullWidth ? "w-full" : ""
+      } ${className}`}
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
       {loading ? (
@@ -60,6 +96,7 @@ export function Button({
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <circle
               className="opacity-25"
@@ -68,12 +105,12 @@ export function Button({
               r="10"
               stroke="currentColor"
               strokeWidth="4"
-            ></circle>
+            />
             <path
               className="opacity-75"
               fill="currentColor"
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
+            />
           </svg>
           Loading...
         </span>

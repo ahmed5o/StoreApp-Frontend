@@ -1,7 +1,7 @@
 import { useAuth } from "@/features/auth/useAuth";
 import { useEffect, useState } from "react";
 import { getCategories } from "@/features/categories/categoryService";
-import { CategoryResponseDto } from "@/shared/types/api";
+import { CategoryResponseDto } from "@/features/categories/types/category.types";
 import { Link } from "react-router-dom";
 import { Card } from "@/shared/components/Card";
 

@@ -5,8 +5,8 @@ import {
   ProductFilterRequestDto,
   ProductCreateRequestDto,
   ProductUpdateRequestDto,
-  PagedResultDto,
-} from "@/shared/types/api";
+} from "@/features/products/types/product.types";
+import { PagedResultDto } from "@/shared/types";
 
 const client = createApiClient();
 

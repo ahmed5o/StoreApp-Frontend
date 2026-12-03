@@ -4,7 +4,7 @@ import {
   CategoryResponseDto,
   CategoryCreateRequestDto,
   CategoryUpdateRequestDto,
-} from "@/shared/types/api";
+} from "@/features/categories/types/category.types";
 
 const client = createApiClient();
 

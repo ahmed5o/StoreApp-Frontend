@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ProductResponseDto } from "@/shared/types/api";
+import { ProductResponseDto } from "@/features/products/types/product.types";
 import { useAuth } from "@/features/auth/useAuth";
 import { useEffect, useState } from "react";
 import { getProductById } from "@/features/products/productService";

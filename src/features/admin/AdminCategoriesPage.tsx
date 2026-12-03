@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCategories } from "@/features/categories/categoryService";
-import { CategoryResponseDto } from "@/shared/types/api";
+import { CategoryResponseDto } from "@/features/categories/types/category.types";
 import { Card } from "@/shared/components/Card";
 import { Button } from "@/shared/components/Button";
 

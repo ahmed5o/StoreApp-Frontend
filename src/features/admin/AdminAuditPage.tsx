@@ -5,7 +5,7 @@ import {
   getAuditLogsByUser,
   getAuditLogsByEntity,
 } from "@/features/audit/auditService";
-import { AuditLogResponseDto } from "@/shared/types/api";
+import { AuditLogResponseDto } from "@/features/audit/types/audit.types";
 import { Card } from "@/shared/components/Card";
 import { Button } from "@/shared/components/Button";
 

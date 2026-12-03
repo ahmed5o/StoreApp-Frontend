@@ -56,7 +56,7 @@ export function RegisterForm({ isLoading = false, onSuccess }: RegisterFormProps
   });
   const [errors, setErrors] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
-  const { register: performRegister, isAuthenticated } = useAuth();
+  const { register: performRegister } = useAuth();
   const navigate = useNavigate();
 
   const busy = isLoading || submitting;

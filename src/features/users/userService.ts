@@ -3,8 +3,7 @@ import { API_ENDPOINTS } from "@/api/api-endpoints";
 import {
   UserProfileResponseDto,
   UpdateProfileRequestDto,
-  PagedResultDto,
-} from "@/shared/types/api";
+} from "@/features/users/types/user.types";
 
 const client = createApiClient();
 

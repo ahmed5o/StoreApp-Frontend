@@ -23,7 +23,7 @@ export function LoginForm({ isLoading = false, onSuccess }: LoginFormProps) {
   });
   const [errors, setErrors] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
-  const { login: performLogin, isAuthenticated, user } = useAuth();
+  const { login: performLogin, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
   const busy = isLoading || submitting;

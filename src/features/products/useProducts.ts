@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/features/auth/useAuth";
 import { getProducts } from "@/features/products/productService";
-import { ProductResponseDto, ProductFilterRequestDto } from "@/shared/types/api";
+import { ProductResponseDto, ProductFilterRequestDto } from "@/features/products/types/product.types";
 
 export interface ProductFilterState {
   searchTerm: string;
@@ -45,7 +45,7 @@ export function useProducts(initialFilter?: Partial<ProductFilterState>): UsePro
   const [error, setError] = useState<string | null>(null);
   const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
-  const { user, isAuthenticated, token } = useAuth();
+  const { token } = useAuth();
 
   useEffect(() => {
     let cancelled = false;

@@ -1,5 +1,5 @@
 import { createBrowserRouter, Outlet } from 'react-router-dom';
-import { ProtectedRoute, PublicRoute, AdminOnlyRoute } from '@/shared/ui/ProtectedRoute';
+import { PublicRoute, AdminOnlyRoute } from '@/shared/ui/ProtectedRoute';
 import { Layout } from '@/app/provider';
 import { LoginForm } from '@/features/auth/LoginForm';
 import { RegisterForm } from '@/features/auth/RegisterForm';

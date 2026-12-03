@@ -6,8 +6,8 @@ import {
   DeliveryCreateRequestDto,
   DeliveryUpdateRequestDto,
   UpdateLocationRequestDto,
-  PagedResultDto,
-} from "@/shared/types/api";
+} from "@/features/deliveries/types/delivery.types";
+import { PagedResultDto } from "@/shared/types";
 
 const client = createApiClient();
 

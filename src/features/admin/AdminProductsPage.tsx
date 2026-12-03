@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { getProducts } from "@/features/products/productService";
 import { Card } from "@/shared/components/Card";
 import { Button } from "@/shared/components/Button";
-import { ProductResponseDto } from "@/shared/types/api";
+import { ProductResponseDto } from "@/features/products/types/product.types";
 
 const placeholder = "https://placehold.co/400x300?text=No+Image";
 

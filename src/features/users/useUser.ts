@@ -4,14 +4,13 @@ import {
   getMyProfile,
   updateMyProfile,
   getAllUsers,
-  getUserById,
   deleteUser,
   assignRole,
 } from "@/features/users/userService";
 import {
   UserProfileResponseDto,
   UpdateProfileRequestDto,
-} from "@/shared/types/api";
+} from "@/features/users/types/user.types";
 
 export function useUserProfile() {
   const { token } = useAuth();

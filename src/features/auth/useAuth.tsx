@@ -11,10 +11,7 @@ import {
   UserDto,
   LoginRequestDto,
   RegisterRequestDto,
-  RefreshTokenRequestDto,
-  AccessTokenDto,
-  RefreshTokenDto,
-} from "@/shared/types/api";
+} from "@/features/auth/types/auth.types";
 import { API_ENDPOINTS } from "@/api/api-endpoints";
 import { createApiClient, apiFetch } from "@/api/apiClient";
 

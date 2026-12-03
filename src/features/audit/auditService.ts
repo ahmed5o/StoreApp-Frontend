@@ -1,6 +1,6 @@
 import { createApiClient, apiFetch } from "@/api/apiClient";
 import { API_ENDPOINTS } from "@/api/api-endpoints";
-import { AuditLogResponseDto } from "@/shared/types/api";
+import { AuditLogResponseDto } from "@/features/audit/types/audit.types";
 
 const client = createApiClient();
 

@@ -9,7 +9,7 @@ import {
 import {
   OrderResponseDto,
   CreateOrderRequestDto,
-} from "@/shared/types/api";
+} from "@/features/orders/types/order.types";
 
 export function useOrders() {
   const { token } = useAuth();
