@@ -1,10 +1,10 @@
-export * from './pages/ProductsPage';
-export * from './pages/ProductDetailPage';
-export * from './hooks/useProducts';
+export { ProductsPage } from './pages/ProductsPage';
+export { ProductDetailPage } from './pages/ProductDetailPage';
+export { useProducts } from './hooks/useProducts';
 export * from './services/productService';
-export * from './types/product.types';
+export * from './types';
 export * from './utils/product';
-export * from './components/ProductCard';
-export * from './components/ProductFilters';
-export * from './components/ProductList';
-export * from './components/ProductPagination';
+export { ProductCard } from './components/ProductCard';
+export { ProductFilters } from './components/ProductFilters';
+export { ProductList } from './components/ProductList';
+export { ProductPagination } from './components/ProductPagination';

@@ -1,7 +1,8 @@
+import { getErrorMessage } from '@/shared/lib/errors';
 import { useState, useEffect } from "react";
-import { useAuth } from "@/features/auth/useAuth";
-import { getProducts } from "@/features/products/services/productService";
-import { ProductResponseDto, ProductFilterRequestDto } from "@/features/products/types/product.types";
+import { useAuth } from "@/features/auth";
+import { getProducts } from '../services/productService';
+import { ProductResponseDto, ProductFilterRequestDto } from '../types';
 
 export interface ProductFilterState {
   searchTerm: string;
@@ -61,9 +62,9 @@ export function useProducts(initialFilter?: Partial<ProductFilterState>): UsePro
           setTotalPages(result.totalPages || 1);
           setError(null);
         }
-      } catch (e: any) {
+      } catch (e: unknown) {
         if (!cancelled) {
-          setError(e.message || "Failed to load products");
+          setError(getErrorMessage(e, "Failed to load products"));
         }
       } finally {
         if (!cancelled) setLoading(false);

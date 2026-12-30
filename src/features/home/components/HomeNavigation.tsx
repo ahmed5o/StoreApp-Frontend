@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { HOME_CATEGORIES } from "@/features/home/data/home.data";
+import { HOME_CATEGORIES } from "../data/home.data";
 
 export function HomeNavigation() {
   return (

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import type { ProductResponseDto } from '@/features/products/types/product.types';
-import { useAuth } from '@/features/auth/useAuth';
-import { getProductById } from '@/features/products/services/productService';
-import { addToCart } from '@/features/cart/cartService';
+import type { ProductResponseDto } from '../types';
+import { useAuth } from '@/features/auth';
+import { getProductById } from '../services/productService';
+import { addToCart } from '@/features/cart';
 import { Card, Button, Badge } from '@/shared/components/ui';
 import { Loading, StateMessage } from '@/shared/components/feedback';
 import { PLACEHOLDER_IMAGE } from '@/shared/lib/constants';

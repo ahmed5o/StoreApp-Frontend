@@ -1,6 +1,6 @@
 import { ShoppingBag, Truck, ShieldCheck, Headphones } from "lucide-react";
 
-import type { HomeCategory, HomeBenefit } from "@/features/home/types/home.types";
+import type { HomeCategory, HomeBenefit } from "../types/home.types";
 
 export const HOME_CATEGORIES: HomeCategory[] = [
   {

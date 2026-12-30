@@ -16,6 +16,11 @@ interface AsyncDataResult<T> {
  * The fetcher is read from a ref, so it may close over changing values
  * without re-triggering the effect; pass those values through `deps`.
  */
+function areDependencyListsEqual(previous: DependencyList, next: DependencyList): boolean {
+    return previous.length === next.length &&
+        previous.every((dependency, index) => Object.is(dependency, next[index]));
+}
+
 export function useAsyncData<T>(
     fetcher: () => Promise<T>,
     deps: DependencyList,
@@ -26,6 +31,11 @@ export function useAsyncData<T>(
 
     const fetcherRef = useRef(fetcher);
     fetcherRef.current = fetcher;
+
+    const dependencySnapshotRef = useRef<DependencyList>([...deps]);
+    if (!areDependencyListsEqual(dependencySnapshotRef.current, deps)) {
+        dependencySnapshotRef.current = [...deps];
+    }
 
     const run = useCallback(() => {
         let cancelled = false;
@@ -53,7 +63,8 @@ export function useAsyncData<T>(
         };
     }, []);
 
-    useEffect(() => run(), deps); // eslint-disable-line react-hooks/exhaustive-deps
+    const dependencySnapshot = dependencySnapshotRef.current;
+    useEffect(() => run(), [run, dependencySnapshot]);
 
     return { data, loading, error, refetch: run };
 }

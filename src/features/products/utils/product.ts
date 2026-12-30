@@ -1,4 +1,4 @@
-import type { ProductResponseDto } from "@/features/products/types/product.types";
+import type { ProductResponseDto } from '../types';
 
 /** Returns the primary image URL, falling back to the first image. */
 export function getPrimaryImage(

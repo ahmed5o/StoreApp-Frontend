@@ -1,14 +1,14 @@
-import { createApiClient, apiFetch } from '@/api/apiClient';
+import { apiClient, apiFetch } from '@/api/apiClient';
 import { API_ENDPOINTS } from '@/api/api-endpoints';
 import {
     ProductResponseDto,
     ProductFilterRequestDto,
     ProductCreateRequestDto,
     ProductUpdateRequestDto,
-} from '@/features/products/types/product.types';
+} from '../types';
 import { PagedResultDto } from '@/shared/types';
 
-const client = createApiClient();
+
 
 export async function getProducts(
     filter?: ProductFilterRequestDto,
@@ -28,7 +28,7 @@ export async function getProducts(
 
     const endpoint = `${API_ENDPOINTS.PRODUCTS.LIST}?${params.toString()}`;
     return apiFetch<PagedResultDto<ProductResponseDto>>(
-        client,
+        apiClient,
         'get',
         endpoint,
         undefined,
@@ -37,8 +37,7 @@ export async function getProducts(
 }
 
 export async function getProductById(id: number): Promise<ProductResponseDto> {
-    const client = createApiClient();
-    return apiFetch<ProductResponseDto>(client, 'get', API_ENDPOINTS.PRODUCTS.DETAIL(id));
+    return apiFetch<ProductResponseDto>(apiClient, 'get', API_ENDPOINTS.PRODUCTS.DETAIL(id));
 }
 
 export async function createProduct(
@@ -46,7 +45,7 @@ export async function createProduct(
     token?: string,
 ): Promise<ProductResponseDto> {
     return apiFetch<ProductResponseDto>(
-        client,
+        apiClient,
         'post',
         API_ENDPOINTS.PRODUCTS.CREATE,
         request,
@@ -60,7 +59,7 @@ export async function updateProduct(
     token?: string,
 ): Promise<ProductResponseDto> {
     return apiFetch<ProductResponseDto>(
-        client,
+        apiClient,
         'put',
         API_ENDPOINTS.PRODUCTS.UPDATE(id),
         request,
@@ -69,12 +68,12 @@ export async function updateProduct(
 }
 
 export async function deleteProduct(id: number, token?: string): Promise<void> {
-    return apiFetch<void>(client, 'delete', API_ENDPOINTS.PRODUCTS.DELETE(id), undefined, token);
+    return apiFetch<void>(apiClient, 'delete', API_ENDPOINTS.PRODUCTS.DELETE(id), undefined, token);
 }
 
 export async function toggleProductActive(id: number, token?: string): Promise<void> {
     return apiFetch<void>(
-        client,
+        apiClient,
         'patch',
         API_ENDPOINTS.PRODUCTS.TOGGLE_ACTIVE(id),
         undefined,

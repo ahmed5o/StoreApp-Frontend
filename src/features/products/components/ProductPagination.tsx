@@ -1,5 +1,5 @@
 import { Button } from '@/shared/components/ui';
-import type { ProductPaginationProps } from '@features/products/types';
+import type { ProductPaginationProps } from '../types';
 
 export function ProductPagination({
     shown,

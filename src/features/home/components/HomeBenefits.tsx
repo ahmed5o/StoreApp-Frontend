@@ -1,4 +1,4 @@
-import { HOME_BENEFITS } from "@/features/home/data/home.data";
+import { HOME_BENEFITS } from "../data/home.data";
 
 export function HomeBenefits() {
   return (

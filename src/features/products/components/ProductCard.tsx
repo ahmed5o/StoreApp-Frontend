@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { ProductResponseDto } from "@/features/products/types/product.types";
-import { useAuth } from "@/features/auth/useAuth";
-import { addToCart } from "@/features/cart/cartService";
+import type { ProductResponseDto } from '../types';
+import { useAuth } from "@/features/auth";
+import { addToCart } from "@/features/cart";
 import { Card, Button, Badge } from "@/shared/components/ui";
 import { PLACEHOLDER_IMAGE } from "@/shared/lib/constants";
 import { formatCurrency } from "@/shared/lib/format";
-import { getPrimaryImage, getPriceInfo } from "@/features/products/utils/product";
+import { getPrimaryImage, getPriceInfo } from '../utils/product';
 
 interface ProductCardProps {
   product: ProductResponseDto;

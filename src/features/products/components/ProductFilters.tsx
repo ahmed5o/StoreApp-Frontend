@@ -1,6 +1,6 @@
 import { Card, Input, Select, Button } from "@/shared/components/ui";
-import type { ProductFilterState } from "@/features/products/hooks/useProducts";
-import type { CategoryResponseDto } from "@/features/categories/types/category.types";
+import type { ProductFilterState } from '../hooks/useProducts';
+import type { CategoryResponseDto } from "@/features/categories";
 
 export interface ProductFiltersProps {
   filter: ProductFilterState;

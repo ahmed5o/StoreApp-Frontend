@@ -1,4 +1,4 @@
-export * from "./HomeHero";
-export * from "./HomeNavigation";
-export * from "./HomeBenefits";
-export * from "./HomeCTA";
+export { HomeHero } from './HomeHero';
+export { HomeNavigation } from './HomeNavigation';
+export { HomeBenefits } from './HomeBenefits';
+export { HomeCTA } from './HomeCTA';

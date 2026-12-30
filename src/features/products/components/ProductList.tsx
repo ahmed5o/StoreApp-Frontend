@@ -1,4 +1,4 @@
-import type { ProductResponseDto } from "@/features/products/types/product.types";
+import type { ProductResponseDto } from '../types';
 import { ProductCard } from "./ProductCard";
 
 export type ProductView = "grid" | "list";

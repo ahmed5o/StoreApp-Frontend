@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useProducts } from '@/features/products/hooks/useProducts';
-import { getCategories } from '@/features/categories/categoryService';
-import type { CategoryResponseDto } from '@/features/categories/types/category.types';
+import { useProducts } from '../hooks/useProducts';
+import { getCategories } from '@/features/categories';
+import type { CategoryResponseDto } from '@/features/categories';
 import { Card, Button } from '@/shared/components/ui';
 import { Loading, ErrorState, EmptyState } from '@/shared/components/feedback';
 import { ProductFilters } from '../components/ProductFilters';
